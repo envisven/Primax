@@ -168,3 +168,7 @@ tmp/
 .fseventsd
 ehthumbs.db
 $RECYCLE.BIN/
+
+
+# datadumps
+ProjectSnapshot.txt

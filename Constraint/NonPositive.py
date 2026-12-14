@@ -3,7 +3,7 @@ from Constraint.Constraint import Constraint
 
 class NonPositive(Constraint):
     """
-    Indicates that the annotated attribute must be bigger or equal to  0.
+    Indicates that the annotated attribute must be smaller or equal to  0.
     """
     @staticmethod
     def validate(name: str, value: float):

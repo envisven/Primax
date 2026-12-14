@@ -4,6 +4,11 @@ Usage: python createFileChunkTxt.py [project_directory] [-o output.txt]
 By default, the project directory is the directory containing this script.
 """
 
+"""
+note : fast 
+    copy -> python createFileChunkTxt.py && cat ProjectSnapshot.txt | pbcopy
+"""
+
 import argparse
 import ast
 import codecs

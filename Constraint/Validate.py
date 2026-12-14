@@ -62,9 +62,9 @@ def validate(cls):
         *args collects positional arguments into a tuple
         **kwargs collects keyword arguments into a dict  (also called keyword / named arguments)
         
-        ex. new_constructor(10, 20, y = 5)
+        ex. new_constructor(10, 20, y = 5, z = 1)
         *args returns (10, 20)  (therefore a tuple)
-        **kwargs returns {"y" = 5}
+        **kwargs returns {"y" : 5, "z" : 1} (therefore a dict)
         """
 
         Validator.validate(self)

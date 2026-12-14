@@ -12,7 +12,7 @@ from Constraint.Validate import validate
 class Config:
     """
     defines the rules and parameters of the simulation
-    no constructor is required as @dataclass already provides it
+    contains static information about the simulation
     """
 
     dt : Annotated[float, Positive] = 0.05

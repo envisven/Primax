@@ -1,4 +1,4 @@
-from Constraint.Constraint import Constraint
+from constraint.Constraint import Constraint
 
 
 class Positive(Constraint):

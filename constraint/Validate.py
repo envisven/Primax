@@ -1,7 +1,9 @@
-from Constraint.Constraint import Constraint
+
 from typing import Annotated, get_type_hints, get_args, get_origin
 from dataclasses import is_dataclass
 from functools import wraps
+
+from constraint.Constraint import Constraint
 
 
 class Validator:

@@ -1,11 +1,8 @@
 from dataclasses import dataclass
 from typing import Annotated
 
-
-
-from Constraint.Positive import Positive
-from Constraint.Validate import validate
-
+from constraint.Positive import Positive
+from constraint.Validate import validate
 
 @validate
 @dataclass

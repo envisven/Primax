@@ -1,6 +1,8 @@
 
 
 from Config import Config
+from SimulationState import SimulationState
+from SimulationEngine import SimulationEngine
 
 
 class Program:
@@ -9,19 +11,22 @@ class Program:
     1)define simulation parameters
     2)execute simulation
     """
+
     def __init__(self):
+
         self.config = Config()
-        """
-        we define the simulations parameters
-        """
+        """we define the simulations parameters"""
+        self.state = SimulationState()
+        self.engine = SimulationEngine(self.config, self.state)
 
     def run(self):
         numberOfSteps: int = int(self.config.simulationDuration / self.config.dt)
 
         for i in range(numberOfSteps):
-            print(i * self.config.dt, ' time has passed')
-            print('currently we are executing step : ', i)
+            self.engine.step()
 
+            print(self.state.currentTime, "time has passed")
+            print("Completed steps:", self.state.currentStep)
 
 if __name__ == "__main__":
     program = Program()

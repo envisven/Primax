@@ -6,7 +6,7 @@ from functools import wraps
 
 class Validator:
     """
-    retrieves attributes and identifies Constraint-s
+    retrieves attributes and identifies constraint-s
     """
 
     @staticmethod
@@ -32,7 +32,7 @@ class Validator:
 
                     if isinstance(constraint, type) and issubclass(constraint, Constraint):
                         #isinstance(constraint, type) checks weather its a class
-                        #issubclass(constraint, Constraint) checks weather it's a Constraint, and if yes, it calls its implementation
+                        #issubclass(constraint, constraint) checks weather it's a constraint, and if yes, it calls its implementation
 
                         #the idea is to combine reflection and polymorphism
 
@@ -44,7 +44,7 @@ class Validator:
 
 def validate(cls):
     """
-    Receives a dataclass and enforces Constraint derived constraints on its variables
+    Receives a dataclass and enforces constraint derived constraints on its variables
     :param cls:
     :raise ValueError: if the provided cls is not a dataclass
     """

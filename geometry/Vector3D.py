@@ -75,3 +75,19 @@ class Vector3D:
         :return: a scalar
         """
         return (self.x * other.x) + (self.y * other.y) + (self.z * other.z)
+
+    def cross_product(self, other: Vector3D) -> Vector3D:
+        """
+        Calculates the cross product of two vectors.
+
+        Returns a vector perpendicular to both original vectors,
+        or a zero vector if they are linearly dependent.
+
+        :param other: another vector
+        :return: a new Vector3D object
+        """
+        return Vector3D(
+            self.y * other.z - self.z * other.y,
+            self.z * other.x - self.x * other.z,
+            self.x * other.y - self.y * other.x
+        )

@@ -53,3 +53,25 @@ class Vector3D:
         :return: the magnitude of the vector as a scalar
         """
         return math.sqrt(math.pow(self.x, 2) + math.pow(self.y, 2) + math.pow(self.z, 2))
+
+
+    def normalize(self) -> Vector3D:
+        """
+        normalizes the vector, preserving its direction while changing its magnitude to 1
+        :return: the normalized vector
+        """
+        magnitude = self.magnitude()
+
+        if magnitude == 0:
+            raise ValueError("Cannot normalize a zero vector")
+
+        return self.__mul__(1 / magnitude)
+
+    def dot_product(self, other: Vector3D) -> float:
+        """
+        calculates the scalar from the angle mismatch between two vectors
+        depends on the angle and the magnitudes of the vectors.
+        :param other: another vector
+        :return: a scalar
+        """
+        return (self.x * other.x) + (self.y * other.y) + (self.z * other.z)

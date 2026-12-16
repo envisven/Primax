@@ -3,10 +3,12 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-
-
 @dataclass
 class Vector3D:
+    """
+    a simple vector containing x, y, and z components
+    it enables several mathematical operations
+    """
     x: float
     y: float
     z: float
@@ -91,3 +93,20 @@ class Vector3D:
             self.z * other.x - self.x * other.z,
             self.x * other.y - self.y * other.x
         )
+
+    def distance_to(self, other: Vector3D) -> float:
+        """
+        calculates the distance between two vectors using the Euclidean distance formula for three dimensions
+        (witch is a generalization of the Pythagorean theorem
+
+        euclidian distance:
+            d(A,B)=sqrt{(b_x - a_x)^2+(b_y - a_y)^2+(b_z - a_z)^2
+
+        internally it does:
+            math.sqrt((self.x * other.x)**2 - (self.y * other.y)**2 - (self.z * other.z)**2)
+
+        :param other:
+        :return: a scalar representing the distance between two vectors
+        """
+
+        return (self - other).magnitude()

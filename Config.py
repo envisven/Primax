@@ -1,10 +1,7 @@
 from dataclasses import dataclass
-from typing import Annotated
 
-from constraint.Positive import Positive
-from constraint.Validate import validate
 
-@validate
+
 @dataclass
 class Config:
     """
@@ -12,13 +9,13 @@ class Config:
     contains static information about the simulation
     """
 
-    dt : Annotated[float, Positive] = 0.05
+    dt : float = 0.05
     """
     defines how match each step in the simulation advances the time (in the simulation)
     it must be greater than 0
     """
 
-    simulationDuration : Annotated[float, Positive] = 1.0
+    simulationDuration : float = 1.0
     """
     defines for how long the simulation will be running (in seconds)
     it must be greater than 0

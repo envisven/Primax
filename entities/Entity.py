@@ -10,7 +10,7 @@ class Entity:
     within the simulation.
     """
 
-    next_id: ClassVar[int] = 0 #by using ClassVar we explicitly declare that its a class level variable
+    next_id: ClassVar[int] = 0 #by using ClassVar we explicitly declare that it's a class level variable
 
     def __init__(self, position: Vector3D, radius: float):
         self.id: int = Entity.next_id

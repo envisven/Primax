@@ -3,6 +3,7 @@
 from Config import Config
 from SimulationState import SimulationState
 from SimulationEngine import SimulationEngine
+from World import World
 
 
 class Program:
@@ -15,8 +16,9 @@ class Program:
     def __init__(self):
 
         self.config = Config()
+
         """we define the simulations parameters"""
-        self.state = SimulationState()
+        self.state = SimulationState(world=World(self.config.worldWidth, self.config.worldHeight))
         self.engine = SimulationEngine(self.config, self.state)
 
     def run(self):

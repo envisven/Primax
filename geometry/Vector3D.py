@@ -100,7 +100,7 @@ class Vector3D:
         (witch is a generalization of the Pythagorean theorem
 
         euclidian distance:
-            d(A,B)=sqrt{(b_x - a_x)^2+(b_y - a_y)^2+(b_z - a_z)^2
+            d(A,B)=sqrt((b_x - a_x)^2+(b_y - a_y)^2+(b_z - a_z)^2)
 
         internally it does:
             math.sqrt((self.x * other.x)**2 - (self.y * other.y)**2 - (self.z * other.z)**2)

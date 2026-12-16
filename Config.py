@@ -20,3 +20,7 @@ class Config:
     defines for how long the simulation will be running (in seconds)
     it must be greater than 0
     """
+
+    worldWidth: int = 100
+
+    worldHeight: int = 100

@@ -37,6 +37,8 @@ class MovableEntity(Entity):
         simulations per second, this way we create a curved line from several straight lines
         
         granularity depends on the value of dt
+        we are using the formulae of "Semi-implicit Euler" (it has a computation cost similar to Explicit Euler, there
+        are better methods, but their computational cost and overall complexity is also higher
         """
 
         self.acceleration = Vector3D(0, 0, 0)       #                (m / s^2)

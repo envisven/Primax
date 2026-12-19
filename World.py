@@ -1,5 +1,6 @@
-from typing import ValuesView
 
+
+from geometry.Vector3D import Vector3D
 from entities.Entity import Entity
 
 
@@ -39,3 +40,54 @@ class World:
         :return: return the requested entity or None if not found
         """
         return self.entities.get(id)
+
+    def enforce_boundaries(self, entity: Entity) -> None:
+        """
+        Checks for entities that are crossing a world boundary
+        it makes them reappear on the opposite side
+         -> it also preserves their displacement.
+
+        :param entity: entity whose position must be constrained
+        """
+        entity.position.x %= self.width
+        entity.position.y %= self.height
+
+    def displacement(self, origin: Vector3D, target: Vector3D) -> Vector3D:
+        """
+        Calculates the shortest displacement between two positions.
+
+        Note : It accounts for the boundaries of the world.
+        (two positions may be near even though they are on opposite edges of the map
+        as going straight in one direction makes the entity reappear on the other side)
+
+        :param origin: starting position
+        :param target: destination position
+        :return: the shortest displacement vector
+        """
+        dx = target.x - origin.x
+        dy = target.y - origin.y
+        dz = target.z - origin.z
+
+        dx -= self.width * round(dx / self.width)
+        dy -= self.height * round(dy / self.height)
+        #for now, we ignore dz as we are only using dx, dy for now
+
+        """
+        example:
+                imagine the world was 100u wide and the original displacement was 96u
+                dx = 96 - 100 * round(96 / 100)
+                dx = 96 - 100 = -4 (which indicates that traveling in the opposite direction is shorter)
+                
+        """
+
+        return Vector3D(dx, dy, dz)
+
+    def distance(self, origin: Vector3D, target: Vector3D) -> float:
+        """
+        Calculates the shortest distance between two positions within the periodic world.
+
+        :param origin: starting position
+        :param target: destination position
+        :return: the shortest distance as a scalar
+        """
+        return self.displacement(origin, target).magnitude()

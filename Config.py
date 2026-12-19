@@ -22,5 +22,11 @@ class Config:
     """
 
     worldWidth: int = 100
+    """
+    defines the width of the simulation
+    """
 
     worldHeight: int = 100
+    """
+    defines the height of the simulation
+    """

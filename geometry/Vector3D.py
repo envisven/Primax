@@ -6,7 +6,7 @@ from dataclasses import dataclass
 @dataclass
 class Vector3D:
     """
-    a simple vector containing x, y, and z components
+    a simple vector containing x, y, and z components,
     it enables several mathematical operations
     """
     x: float
@@ -97,7 +97,7 @@ class Vector3D:
     def distance_to(self, other: Vector3D) -> float:
         """
         calculates the distance between two vectors using the Euclidean distance formula for three dimensions
-        (witch is a generalization of the Pythagorean theorem
+        (witch is a generalization of the Pythagorean theorem)
 
         euclidian distance:
             d(A,B)=sqrt((b_x - a_x)^2+(b_y - a_y)^2+(b_z - a_z)^2)

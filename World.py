@@ -2,6 +2,7 @@
 
 from geometry.Vector3D import Vector3D
 from entities.Entity import Entity
+from itertools import combinations
 
 
 class World:
@@ -91,3 +92,31 @@ class World:
         :return: the shortest distance as a scalar
         """
         return self.displacement(origin, target).magnitude()
+
+    def collides(self, first: Entity, second: Entity) -> bool:
+        """
+        Determines whether two spherical entities overlap
+        or touch, accounting for world boundaries.
+
+        :param first: first entity
+        :param second: second entity
+        :return: True if the entities collide, False otherwise
+        """
+        distance = self.distance(first.position, second.position)
+
+        return distance <= first.radius + second.radius
+
+    def get_collisions(self) -> list[tuple[Entity, Entity]]:
+        """
+        Identifies all pairs of colliding entities in the world.
+        Each pair is evaluated once.
+
+        :return: list of pairs of colliding entities
+        """
+        collisions: list[tuple[Entity, Entity]] = []
+
+        for first, second in combinations(self.entities.values(), 2):
+            if self.collides(first, second):
+                collisions.append((first, second))
+
+        return collisions

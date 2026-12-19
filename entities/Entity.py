@@ -19,11 +19,4 @@ class Entity:
         self.position: Vector3D = position
         self.radius: float = radius
 
-    def collides_with(self, other: Entity) -> bool:
-        """
-        Determines whether two spherical entities overlap or touch.
 
-        :param other: another entity
-        :return: True if the entities collide, False otherwise
-        """
-        return self.position.distance_to(other.position) <= self.radius + other.radius

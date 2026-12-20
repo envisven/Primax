@@ -13,14 +13,22 @@ class MovableEntity(Entity):
         if mass <= 0: raise ValueError("Mass must be positive")
 
         self.mass: float = mass
+        """
+        the current mass of the entity
+        """
         self.velocity: Vector3D = Vector3D(0, 0, 0)         # m / s
+        """
+        the current speed of the entity
+        """
         self.acceleration: Vector3D = Vector3D(0, 0, 0)     # m / s^2
+        """
+        the acceleration the entity is experiencing at a certain moment, by default its 0
+        """
 
     def apply_force(self, force: Vector3D) -> None:
         """
-
-        :param force:
-        :return:
+        applies a force to  the current acceleration
+        :param force: an applied force upon a body, slowed down by the bodies weight
         """
         self.acceleration += force * (1 / self.mass)
 

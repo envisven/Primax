@@ -2,6 +2,7 @@ from Config import Config
 from SimulationState import SimulationState
 from entities.MovableEntity import MovableEntity
 from CollisionResolver import CollisionResolver
+from entities.Agent import Agent
 
 class SimulationEngine:
     """
@@ -28,6 +29,7 @@ class SimulationEngine:
 
         """
         self.update_entities()
+        self.update_biology()
         self.resolve_collisions()
 
         self.state.currentStep += 1
@@ -58,3 +60,50 @@ class SimulationEngine:
 
             CollisionResolver.resolve_velocity(world, first, second, restitution=self.config.restitution)
             CollisionResolver.resolve_position(world, first, second)
+
+
+    def update_biology(self) -> None:
+        """
+        update the state of the entities inside the world
+        """
+
+        for entity in self.state.world.get_entities():
+            if isinstance(entity, Agent):
+                entity.update_biology(
+                    dt = self.config.dt,
+                    basal_metabolic_rate = self.config.basal_metabolic_rate,
+                    movement_energy_cost = self.config.movement_energy_cost
+                )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

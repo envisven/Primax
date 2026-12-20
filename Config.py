@@ -42,3 +42,18 @@ class Config:
     Example :   if A hits B with 10 m/s and restitution is 0.5, A will rebound in the opposite direction
                 with 5 m/s, if its 1, no kinetic energy would be lost.
     """
+
+    basal_metabolic_rate: float = 1.0
+    """
+    base amount of energy consumed per second inside the simulation
+    (independently from its physical activity)
+    
+    Measure : energy u / second
+    """
+
+    movement_energy_cost: float = 0.5
+    """
+    additional energy cost derived from displacement / movement performed by an entity
+    
+    Measure : energy u / meter
+    """

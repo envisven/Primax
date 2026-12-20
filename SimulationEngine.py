@@ -3,6 +3,8 @@ from SimulationState import SimulationState
 from entities.MovableEntity import MovableEntity
 from CollisionResolver import CollisionResolver
 from entities.Agent import Agent
+from entities.Resource import Resource
+
 
 class SimulationEngine:
     """
@@ -28,8 +30,11 @@ class SimulationEngine:
         to the already updated self.state.currentStep * self.config.dt
 
         """
+        self.remove_dead_agents()
         self.update_entities()
         self.update_biology()
+        self.remove_dead_agents()
+        self.resolve_feeding()
         self.resolve_collisions()
 
         self.state.currentStep += 1
@@ -54,6 +59,8 @@ class SimulationEngine:
         world = self.state.world
 
         for first, second in world.get_collisions():
+            #we don't want Resource to behave like an obstacle
+            if isinstance(first, Resource) or isinstance(second, Resource): continue
 
             if not world.collides(first, second): #it's a redundant check
                 continue
@@ -64,7 +71,7 @@ class SimulationEngine:
 
     def update_biology(self) -> None:
         """
-        update the state of the entities inside the world
+        update the state of the entities inside the world, moving the simulation one step forward
         """
 
         for entity in self.state.world.get_entities():
@@ -74,6 +81,46 @@ class SimulationEngine:
                     basal_metabolic_rate = self.config.basal_metabolic_rate,
                     movement_energy_cost = self.config.movement_energy_cost
                 )
+
+    def remove_dead_agents(self) -> None:
+        """
+        removes agents that have exhausted their energy reserves
+        """
+
+        world = self.state.world
+
+        #first we get a list of the current dead_agents
+        dead_agents : list[Agent] = [
+            entity for entity in world.get_entities()
+            if isinstance(entity, Agent) and not entity.is_alive()]
+
+        #then we remove the entities from the world
+        for agent in dead_agents:
+            world.remove_entity(agent)
+
+    def resolve_feeding(self) -> None:
+        """
+        Allows Agent-s to consume resources with witch that they have a physical contact
+
+        Removes depleted resources from the world.
+        """
+
+        world = self.state.world
+
+        for first, second in world.get_collisions():
+
+            if isinstance(first, Agent) and isinstance(second, Resource):
+                first.feed(second)
+
+            elif isinstance(second, Agent) and isinstance(first, Resource):
+                second.feed(first)
+
+        #first we sort out the resources that have been depleted
+        depleted_resources: list[Resource] = [entity for entity in world.get_entities() if isinstance(entity, Resource) and entity.is_depleted()]
+
+        #then we remove them from the world
+        for resource in depleted_resources:
+            world.remove_entity(resource)
 
 
 

@@ -1,4 +1,5 @@
 from entities.MovableEntity import MovableEntity
+from entities.Resource import Resource
 from geometry.Vector3D import Vector3D
 
 
@@ -16,17 +17,20 @@ class Agent(MovableEntity):
 
         self.max_energy: float = max_energy
         """
-        Represents the maximum amount of energy that the Agent can hold
+        Represents the maximum amount of energy that the Agent can hold.
+        It cant be negative
         """
 
         self.energy: float = max_energy
         """
-        Represents the current energy reserves of the Agent
+        Represents the current energy reserves of the Agent.
+        It cant be negative
         """
 
         self.age: float = 0.0
         """
         Total time the organism has been alive (measured in seconds)
+        It cant be negative
         """
 
     def is_alive(self) -> bool:
@@ -69,7 +73,7 @@ class Agent(MovableEntity):
 
     def update_biology(self, dt : float, basal_metabolic_rate : float, movement_energy_cost : float) -> None:
 
-        if not self.is_alive(): return  #if it's dead there is no point in updating its internal state
+        if not self.is_alive(): return  #if it's dead, there is no point in updating its internal state
 
         self.age += dt
 
@@ -91,6 +95,28 @@ class Agent(MovableEntity):
         """
 
         self.consume_energy(total_consumption)
+
+    def feed(self, resource: Resource) -> float:
+        """
+       Acquires energy from a resource,
+       it cant exceed the available amount of that resource or
+       the maximum storage the entity is capable of storing
+
+       Dead agents cannot feed
+
+       :param resource: resource being consumed
+       :return: actual amount of energy acquired
+        """
+
+        if not self.is_alive(): return 0.0
+
+        missing_energy: float = self.max_energy - self.energy
+
+        acquired_energy: float = resource.extract_energy(missing_energy)
+
+        self.restore_energy(acquired_energy)
+
+        return acquired_energy
 
 
 

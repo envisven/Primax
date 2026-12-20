@@ -11,6 +11,7 @@ class Entity:
     """
 
     next_id: ClassVar[int] = 0 #by using ClassVar we explicitly declare that it's a class level variable
+                               #ClassVar is mostly a marker Annotation, it doesn't enforce anything
 
     def __init__(self, position: Vector3D, radius: float):
         self.id: int = Entity.next_id

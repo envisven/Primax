@@ -9,9 +9,9 @@ class Vector3D:
     a simple vector containing x, y, and z components,
     it enables several mathematical operations
     """
-    x: float
-    y: float
-    z: float
+    x: float;"""value representing the x axis of the vector"""
+    y: float;"""value representing the y axis of the vector"""
+    z: float;"""value representing the z axis of the vector"""
 
     def __add__(self, other: Vector3D) -> Vector3D:
         """
@@ -71,8 +71,10 @@ class Vector3D:
 
     def dot_product(self, other: Vector3D) -> float:
         """
-        calculates the scalar from the angle mismatch between two vectors
-        depends on the angle and the magnitudes of the vectors.
+        Functionality : takes two vectors and returns a scalar
+                        (between 1 and -1) that represents the difference in angle
+        Note : it doesn't care about vector length, only about direction
+
         :param other: another vector
         :return: a scalar
         """

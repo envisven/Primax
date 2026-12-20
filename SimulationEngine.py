@@ -57,4 +57,4 @@ class SimulationEngine:
                 continue
 
             CollisionResolver.resolve_velocity(world, first, second, restitution=self.config.restitution)
-            CollisionResolver.resolve_velocity(world, first, second, restitution=self.config.restitution)
+            CollisionResolver.resolve_position(world, first, second)

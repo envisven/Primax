@@ -64,8 +64,32 @@ class CollisionResolver:
             world.enforce_boundaries(second)
 
     @staticmethod
-    def resolve_velocity(world: World, first: Entity, second: Entity, restitution: float = 0.1) -> None:
+    def resolve_velocity(world: World, first: Entity, second: Entity, restitution: float) -> None:
+        """
+        Should be called when : two entities collide
+         It resolves by : applying equal and opposite impulses along the collision normal.
 
+        It Accounts for:
+            - Periodic world boundaries.
+            - Relative velocity between entities.
+            - Mass of each entity.
+            - Coefficient of restitution.
+
+        Entities with a smaller mass rebound back more, while Entity-s that are not Movable, will remain unaffected
+
+        No impulse is applied if the Entity-s are already separating or if both entities are not movable.
+
+        Note: This method assumes that a collision has already been detected.
+
+        Note : It modifies velocities but does not correct positional overlaps
+
+        :param world: world containing both entities
+        :param first: first colliding entity
+        :param second: second colliding entity
+        :param restitution: coefficient determining the relative
+                            rebound speed along the collision normal
+                            (must range between 0 and 1)
+        """
         displacement = world.displacement(first.position, second.position)
         """
         vector that connects the center of the first entity with the vector of the second one

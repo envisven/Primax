@@ -30,3 +30,15 @@ class Config:
     """
     defines the height of the simulation
     """
+
+    restitution: float = 0.1
+    """
+    coefficient of restitution:
+    
+    It determines how match an entity bounces back after a collision with another Entity.
+    Its value must always be between 0 and 1 (its a percentage)
+    
+    It defines how match of the kinetic energy is retained after the rebound between the two entities.
+    Example :   if A hits B with 10 m/s and restitution is 0.5, A will rebound in the opposite direction
+                with 5 m/s, if its 1, no kinetic energy would be lost.
+    """

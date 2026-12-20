@@ -71,8 +71,9 @@ class Vector3D:
 
     def dot_product(self, other: Vector3D) -> float:
         """
-        Functionality : takes two vectors and returns a scalar
-                        (between 1 and -1) that represents the difference in angle
+        Functionality : takes two vectors and returns a scalar that represents the difference in angle
+                        (if both vectors have been normalized its value will be between 1 and -1)
+
         Note : it doesn't care about vector length, only about direction
 
         :param other: another vector

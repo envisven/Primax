@@ -1,6 +1,7 @@
 from Config import Config
 from SimulationState import SimulationState
 from entities.MovableEntity import MovableEntity
+from CollisionResolver import CollisionResolver
 
 class SimulationEngine:
     """
@@ -27,6 +28,7 @@ class SimulationEngine:
 
         """
         self.update_entities()
+        self.resolve_collisions()
 
         self.state.currentStep += 1
         self.state.currentTime = self.state.currentStep * self.config.dt
@@ -40,3 +42,19 @@ class SimulationEngine:
             if isinstance(entity, MovableEntity):
                 entity.update(self.config.dt)
                 self.state.world.enforce_boundaries(entity)
+
+    def resolve_collisions(self) -> None:
+        """
+        detects and resolves collisions between entities
+        corrects their velocity & positions
+        """
+
+        world = self.state.world
+
+        for first, second in world.get_collisions():
+
+            if not world.collides(first, second): #it's a redundant check
+                continue
+
+            CollisionResolver.resolve_velocity(world, first, second, restitution=self.config.restitution)
+            CollisionResolver.resolve_velocity(world, first, second, restitution=self.config.restitution)

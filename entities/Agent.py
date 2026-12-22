@@ -66,30 +66,30 @@ class Agent(MovableEntity):
         if amount < 0:
             raise ValueError("Energy restoration cannot be negative")
 
-        if not self.is_alive(): #because that means its dead
+        if not self.is_alive():  #because that means its dead
             return
 
         self.energy = min(self.max_energy, self.energy + amount)
 
-    def update_biology(self, dt : float, basal_metabolic_rate : float, movement_energy_cost : float) -> None:
+    def update_biology(self, dt: float, basal_metabolic_rate: float, movement_energy_cost: float) -> None:
 
         if not self.is_alive(): return  #if it's dead, there is no point in updating its internal state
 
         self.age += dt
 
-        basal_consumption : float = basal_metabolic_rate * dt
+        basal_consumption: float = basal_metabolic_rate * dt
 
-        speed : float = self.velocity.magnitude()
+        speed: float = self.velocity.magnitude()
         """
         the current speed of the entity
         """
 
-        movement_consumption : float= movement_energy_cost * speed * dt
+        movement_consumption: float = movement_energy_cost * speed * dt
         """
         additional cost associated with moving around, proportional with the speed
         """
 
-        total_consumption : float = basal_consumption + movement_consumption
+        total_consumption: float = basal_consumption + movement_consumption
         """
         total consumption of the entity
         """
@@ -118,7 +118,7 @@ class Agent(MovableEntity):
 
         return acquired_energy
 
-    def move( self, direction: Vector3D, intensity: float, max_acceleration: float) -> None:
+    def move(self, direction: Vector3D, intensity: float, max_acceleration: float) -> None:
         """
         Generates a force in the requested direction
         (potentially enabling the Agent to move through space).
@@ -132,28 +132,45 @@ class Agent(MovableEntity):
         if not 0.0 <= intensity <= 1.0:
             raise ValueError("Intensity must be between 0 and 1")
 
-        if not self.is_alive():return
-        if direction.magnitude() == 0:return
+        if not self.is_alive(): return
+        if direction.magnitude() == 0: return
 
-        acceleration = ( direction.normalize() * intensity * max_acceleration )
+        acceleration = (direction.normalize() * intensity * max_acceleration)
         force = acceleration * self.mass
 
         self.apply_force(force)
 
+    def limit_speed(self, max_speed: float) -> None:
+        """
+        restricts the speed at witch the given agent can move
+        :param max_speed: the maximum speed of the given agent
+        """
 
+        if max_speed < 0: raise ValueError("Maximum speed cannot be negative")
 
+        speed: float = self.velocity.magnitude()
 
+        if speed > max_speed:
+            self.velocity = self.velocity.normalize() * max_speed  #normalizing makes the magnitude turn 1, multiplied by max_speed (as a sort of scalar) its magnitude becomes max_speed
 
+    def stop_movement(self, dt: float, max_deceleration: float) -> None:
+        """
+        makes the agent stop moving
+        :param dt: amount of time that passes after each step
+        :param max_deceleration: maximum deceleration that the agent can perform
+        """
 
+        if dt <= 0 or max_deceleration < 0: raise ValueError("Invalid braking parameters")
+        if not self.is_alive(): return
 
+        speed: float = self.velocity.magnitude()
 
+        if speed == 0:return
 
+        deceleration: float = min( max_deceleration, speed / dt)
 
+        direction: Vector3D = self.velocity.normalize() * -1
 
+        force: Vector3D = (direction * deceleration * self.mass)
 
-
-
-
-
-
-
+        self.apply_force(force)

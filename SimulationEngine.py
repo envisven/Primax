@@ -47,7 +47,11 @@ class SimulationEngine:
         """
         for entity in self.state.world.get_entities():
             if isinstance(entity, MovableEntity):
+
                 entity.update(self.config.dt)
+
+                if isinstance(entity, Agent):
+                    entity.limit_speed(self.config.agent_max_speed)
                 self.state.world.enforce_boundaries(entity)
 
     def resolve_collisions(self) -> None:

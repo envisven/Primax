@@ -57,3 +57,22 @@ class Config:
     
     Measure : energy u / meter
     """
+
+    #world initializer
+
+    seed: int = 42  #enables us to reproduce the starting terrain any number of times
+
+    initial_agent_count: int = 10
+    initial_resource_count: int = 30
+
+    agent_radius: float = 1.0
+    agent_mass: float = 1.0
+    agent_max_energy: float = 100.0
+
+    resource_radius: float = 1.0
+    resource_energy: float = 40.0
+
+
+
+
+

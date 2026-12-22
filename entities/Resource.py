@@ -30,7 +30,7 @@ class Resource(Entity):
         :return: actual amount of energy extracted
         """
 
-        if amount <= 0: raise ValueError("Extracted energy cant be negative")
+        if amount < 0: raise ValueError("Extracted energy cant be negative")
 
         extracted_energy: float = min(
             #it can at never extract more than the amount of resources that are present
@@ -38,5 +38,5 @@ class Resource(Entity):
             amount,
             self.energy
         )
-        self.energy = extracted_energy
+        self.energy -= extracted_energy
         return extracted_energy

@@ -172,3 +172,6 @@ $RECYCLE.BIN/
 
 # datadumps
 ProjectSnapshot.txt
+
+# Unit tests
+/testing/

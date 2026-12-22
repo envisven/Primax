@@ -1,6 +1,6 @@
 from math import cos, radians
 
-from World import World
+from environment.World import World
 from entities.Agent import Agent
 from entities.Entity import Entity
 from geometry.Vector3D import Vector3D

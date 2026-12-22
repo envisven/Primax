@@ -1,7 +1,7 @@
 from Config import Config
 from SimulationState import SimulationState
 from entities.MovableEntity import MovableEntity
-from CollisionResolver import CollisionResolver
+from physics.CollisionResolver import CollisionResolver
 from entities.Agent import Agent
 from entities.Resource import Resource
 

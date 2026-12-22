@@ -1,6 +1,6 @@
 from random import Random
 
-from Config import Config
+from simulation.Config import Config
 from World import World
 from entities.Agent import Agent
 from entities.Resource import Resource

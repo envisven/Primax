@@ -1,7 +1,6 @@
 from dataclasses import dataclass
-from typing import Annotated
 
-from World import World
+from environment.World import World
 
 
 @dataclass

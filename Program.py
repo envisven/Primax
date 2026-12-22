@@ -1,10 +1,10 @@
 
 
-from Config import Config
-from SimulationState import SimulationState
-from SimulationEngine import SimulationEngine
-from World import World
-from WorldInitializer import WorldInitializer
+from simulation.Config import Config
+from simulation.SimulationState import SimulationState
+from simulation.SimulationEngine import SimulationEngine
+from environment.World import World
+from environment.WorldInitializer import WorldInitializer
 
 
 class Program:

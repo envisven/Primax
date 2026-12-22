@@ -1,4 +1,4 @@
-from World import World
+from environment.World import World
 from entities.Entity import Entity
 from entities.MovableEntity import MovableEntity
 from geometry.Vector3D import Vector3D

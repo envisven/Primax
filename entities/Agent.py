@@ -126,9 +126,9 @@ class Agent(MovableEntity):
 
         return acquired_energy
 
-    def look_towards_angle(self, direction: Vector3D) -> None:
+    def look_towards(self, direction: Vector3D) -> None:
         """
-        Changes the orientation is looking towards.
+        Changes the orientation the agent is looking towards.
 
         :param direction: desired visual orientation
         """

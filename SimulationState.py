@@ -7,7 +7,7 @@ from World import World
 @dataclass
 class SimulationState:
     """
-    stores the current state of the simulation at a given moment in time, it doesn't know the state evolves
+    stores the current state of the simulation at a given moment in time, it doesn't know how the state evolves,
     contains dynamic information that changes as the simulation progresses
     """
 

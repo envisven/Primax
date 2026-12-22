@@ -50,6 +50,18 @@ class Config:
     Measure : energy u / meter
     """
 
+    # size parameters of the World
+
+    worldWidth: int = 100
+    """
+    defines the width of the simulation (World object)
+    """
+
+    worldHeight: int = 100
+    """
+    defines the height of the simulation (World object)
+    """
+
     agent_max_speed: float = 5.0
     """
     Maximum agent movement speed (m/s).
@@ -65,17 +77,20 @@ class Config:
     Maximum voluntary deceleration of the agent (m/s²).
     """
 
-    # size parameters of the World
+    agent_vision_range : float = 15
+    """
+    how far the agent can see (m) and 
+    therefore detect other entities
+    """
 
-    worldWidth: int = 100
+    agent_vision_width : float = 100
     """
-    defines the width of the simulation (World object)
+    Total angular width of the agent's
+    field of view (degrees).
     """
 
-    worldHeight: int = 100
-    """
-    defines the height of the simulation (World object)
-    """
+
+
 
     #world initializer
 

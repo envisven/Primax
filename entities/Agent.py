@@ -33,6 +33,14 @@ class Agent(MovableEntity):
         It cant be negative
         """
 
+        self.orientation: Vector3D = Vector3D(1, 0, 0)
+        """
+        Normalized vector ( meaning its magnitude is 1 ).
+        It represents the direction towards witch the agent is looking.
+
+        Independent of its velocity and acceleration.
+        """
+
     def is_alive(self) -> bool:
         """
         Determines whether the organism is alive.
@@ -117,6 +125,21 @@ class Agent(MovableEntity):
         self.restore_energy(acquired_energy)
 
         return acquired_energy
+
+    def look_towards_angle(self, direction: Vector3D) -> None:
+        """
+        Changes the orientation is looking towards.
+
+        :param direction: desired visual orientation
+        """
+
+        if not self.is_alive(): return
+        if direction.magnitude() == 0: return
+
+        self.orientation = direction.normalize()
+
+
+    #displacement related functions
 
     def move(self, direction: Vector3D, intensity: float, max_acceleration: float) -> None:
         """

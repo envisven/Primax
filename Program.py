@@ -4,6 +4,7 @@ from Config import Config
 from SimulationState import SimulationState
 from SimulationEngine import SimulationEngine
 from World import World
+from WorldInitializer import WorldInitializer
 
 
 class Program:
@@ -17,9 +18,15 @@ class Program:
 
         self.config = Config()
 
+        world = World( self.config.worldWidth, self.config.worldHeight)
+
+        initializer = WorldInitializer(self.config)
+        initializer.populate(world)
+
         """we define the simulations parameters"""
-        self.state = SimulationState(world=World(self.config.worldWidth, self.config.worldHeight))
+        self.state = SimulationState(world=world)
         self.engine = SimulationEngine(self.config, self.state)
+
 
     def run(self):
         numberOfSteps: int = int(self.config.simulationDuration / self.config.dt)

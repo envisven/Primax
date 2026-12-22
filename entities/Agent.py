@@ -118,6 +118,28 @@ class Agent(MovableEntity):
 
         return acquired_energy
 
+    def move( self, direction: Vector3D, intensity: float, max_acceleration: float) -> None:
+        """
+        Generates a force in the requested direction
+        (potentially enabling the Agent to move through space).
+
+        :param direction: desired movement direction
+        :param intensity: proportion of maximum acceleration
+                          to apply, between 0 and 1
+        :param max_acceleration: maximum Agent acceleration
+        """
+
+        if not 0.0 <= intensity <= 1.0:
+            raise ValueError("Intensity must be between 0 and 1")
+
+        if not self.is_alive():return
+        if direction.magnitude() == 0:return
+
+        acceleration = ( direction.normalize() * intensity * max_acceleration )
+        force = acceleration * self.mass
+
+        self.apply_force(force)
+
 
 
 

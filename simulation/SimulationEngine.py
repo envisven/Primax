@@ -1,5 +1,5 @@
-from Config import Config
-from SimulationState import SimulationState
+from simulation.Config import Config
+from simulation.SimulationState import SimulationState
 from entities.MovableEntity import MovableEntity
 from physics.CollisionResolver import CollisionResolver
 from entities.Agent import Agent

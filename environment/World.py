@@ -128,4 +128,21 @@ class World:
 
         pairs = chain(combinations(movable, 2), product(movable, immovable))
 
-        return [(first, second) for first, second in pairs if self.collides(first, second)]
+        # we will only order the pairs that collide
+
+        order: dict[int, int] = { entity_id: index for index, entity_id in enumerate(self.entities) }
+
+        collisions: list[tuple[Entity, Entity]] = []
+
+        for first, second in pairs:
+
+            if not self.collides(first, second): continue
+
+            if order[first.id] > order[second.id]:
+                first, second = second, first
+
+            collisions.append((first, second))
+
+        collisions.sort( key=lambda pair: ( order[pair[0].id], order[pair[1].id]) )
+
+        return collisions

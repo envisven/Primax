@@ -123,7 +123,7 @@ class SimulationEngine:
             #we don't want Resource to behave like an obstacle
             if isinstance(first, Resource) or isinstance(second, Resource): continue
 
-            if not world.collides(first, second): #it's a redundant check
+            if not world.collides(first, second): #revalidates positions after previously correcting the positions
                 continue
 
             CollisionResolver.resolve_velocity(world, first, second, restitution=self.config.restitution)

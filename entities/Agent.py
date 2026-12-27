@@ -142,9 +142,12 @@ class Agent(MovableEntity):
         """
 
         if not self.is_alive(): return
-        if direction.magnitude() == 0: return
 
-        self.orientation = direction.normalize()
+        magnitude: float = direction.magnitude()
+
+        if magnitude == 0: return
+
+        self.orientation = direction * (1 / magnitude)
 
 
     #displacement related functions
@@ -160,20 +163,30 @@ class Agent(MovableEntity):
         :param max_acceleration: maximum Agent acceleration
         """
 
-        if not 0.0 <= intensity <= 1.0:
-            raise ValueError("Intensity must be between 0 and 1")
-
+        if not 0.0 <= intensity <= 1.0: raise ValueError("Intensity must be between 0 and 1")
         if not self.is_alive(): return
-        if direction.magnitude() == 0: return
 
-        acceleration = (direction.normalize() * intensity * max_acceleration)
-        force = acceleration * self.mass
+        magnitude: float = direction.magnitude()
+
+        if magnitude == 0: return
+
+        force: Vector3D = direction * ( intensity * max_acceleration * self.mass / magnitude )
 
         self.apply_force(force)
 
     def stop_movement(self, dt: float, max_deceleration: float) -> None:
         """
         makes the agent stop moving
+
+        Formulae : F = -(a * m / ||v||) * v
+
+        F = force
+        a = acceleration
+        m = agents mass
+        ||v|| = speed vectors module
+
+        v = vector that represents speed
+
         :param dt: amount of time that passes after each step
         :param max_deceleration: maximum deceleration that the agent can perform
         """
@@ -183,13 +196,11 @@ class Agent(MovableEntity):
 
         speed: float = self.velocity.magnitude()
 
-        if speed == 0:return
+        if speed == 0: return
 
-        deceleration: float = min( max_deceleration, speed / dt)
+        deceleration: float = min(max_deceleration, speed / dt)
 
-        direction: Vector3D = self.velocity.normalize() * -1
-
-        force: Vector3D = (direction * deceleration * self.mass)
+        force: Vector3D = self.velocity * ( -deceleration * self.mass / speed)
 
         self.apply_force(force)
 
@@ -201,10 +212,17 @@ class Agent(MovableEntity):
 
         if max_speed < 0: raise ValueError("Maximum speed cannot be negative")
 
-        speed: float = self.velocity.magnitude()
+        speed_squared: float = self.velocity.magnitude_squared()
 
-        if speed > max_speed:
-            self.velocity = self.velocity.normalize() * max_speed  #normalizing makes the magnitude turn 1, multiplied by max_speed (as a sort of scalar) its magnitude becomes max_speed
+        if speed_squared > max_speed ** 2:
+            speed: float = speed_squared ** 0.5
+
+            self.velocity = self.velocity * (max_speed / speed)
+
+
+            #normalizing makes the magnitude turn 1, multiplied by max_speed (as a sort of scalar) its magnitude becomes max_speed
+
+            # note :  v / ||v|| * max_speed equals v * max_speed / ||v||, this way we can avoid building an intermediate vector
 
     def execute_action(
             self,

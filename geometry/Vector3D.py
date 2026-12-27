@@ -121,6 +121,6 @@ class Vector3D:
         Returns the squared magnitude of the vector
         without calculating its square root.
 
-        Equals to sqrt(vector3D.magnitude())
+        Equals to vector3D.magnitude() ** 2
         """
         return self.x ** 2 + self.y ** 2 + self.z ** 2

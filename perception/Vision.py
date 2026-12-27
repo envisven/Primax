@@ -23,6 +23,8 @@ class Vision:
         function that checks weather inside a specified world,
         a specified observer is able or not to see a specified target
 
+        Special Quirk : enables to check a visibility without calling observe()
+
         :param world: the world in which the check is being made
         :param observer: the agents field of vision witch we are trying to reconstruct
         :param target: the entity of witch we want to know whether it is being seen or not by the observer
@@ -40,7 +42,7 @@ class Vision:
 
         minimum_alignment: float = cos(radians(vision_width / 2))
 
-        return Vision.is_visible(
+        return Vision.is_within_fov(
             observer.orientation,
             displacement,
             distance,
@@ -79,7 +81,7 @@ class Vision:
 
             distance: float = distance_squared ** 0.5
 
-            if not Vision.is_visible(
+            if not Vision.is_within_fov(
                     observer.orientation,
                     displacement,
                     distance,
@@ -99,9 +101,16 @@ class Vision:
         return observations
 
     @staticmethod
-    def is_visible(orientation : Vector3D, displacement : Vector3D, distance : float, minimum_alignment : float ) -> bool:
+    def is_within_fov(orientation : Vector3D, displacement : Vector3D, distance : float, minimum_alignment : float ) -> bool:
         """
-        determines weather a displacement falls into the range of view of the observer
+        fov = Field Of View
+
+        Determines weather a displacement falls into the range of view of the
+        observer using previously calculated geometric information.
+
+        Unlike can_see(), this method does not check the
+        observer's identity or maximum visual range.
+
 
         :param displacement: the provided displacement between the observer and the target
         :param orientation: the orientation of the observer in relation to the displacement

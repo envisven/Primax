@@ -41,7 +41,7 @@ class CollisionResolver:
             #if both vectors take up exactly the same space, we cant compare them (as we cant divide by 0)
 
         else:
-            normal = displacement.normalize()
+            normal = displacement * (1 / distance) #witch equals to calling displacement.normalize() but we avoid recalculating magnitude again
 
         #the idea here is to move more the objects with a smaller mass and less the ones with a bigger mass
         #if the object is not a MovableEntity we don't want it to be able to move, reason of why we make then inverse_mass 0.0

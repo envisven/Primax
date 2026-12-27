@@ -15,7 +15,7 @@ class Config:
     it must be greater than 0
     """
 
-    simulationDuration : float = 1.0
+    simulationDuration : float = 120.0
     """
     defines for how long the simulation will be running (in seconds)
     it must be greater than 0
@@ -96,8 +96,8 @@ class Config:
 
     seed: int = 42  #enables us to reproduce the starting terrain any number of times
 
-    initial_agent_count: int = 10
-    initial_resource_count: int = 30
+    initial_agent_count: int = 1
+    initial_resource_count: int = 10
 
     agent_radius: float = 1.0
     agent_mass: float = 1.0

@@ -20,7 +20,7 @@ class Vision:
             target: Entity,     #by making target Entity, we can end up specifying both a Resource and another Agent (that ends up being a herbivore)
             vision_range: float,vision_width: float) -> bool:
         """
-        function that checks wether inside a specified world,
+        function that checks weather inside a specified world,
         a specified observer is able or not to see a specified target
 
         :param world: the world in which the check is being made
@@ -31,25 +31,21 @@ class Vision:
         :return: whether the observer is seeing the target or not
         """
 
+        if observer.id == target.id: return False
 
-        if observer.id == target.id:
-            return False
-
-        displacement: Vector3D = world.displacement(observer.position, target.position)
-
+        displacement: Vector3D = world.displacement( observer.position, target.position )
         distance: float = displacement.magnitude()
 
         if distance > vision_range: return False
 
-        if distance == 0: return True
+        minimum_alignment: float = cos(radians(vision_width / 2))
 
-        direction: Vector3D = displacement.normalize()
-
-        alignment: float = observer.orientation.dot_product( direction )
-
-        minimum_alignment: float = cos( radians(vision_width / 2))
-
-        return alignment >= minimum_alignment
+        return Vision.is_visible(
+            observer.orientation,
+            displacement,
+            distance,
+            minimum_alignment
+        )
 
     @staticmethod
     def observe(
@@ -69,20 +65,55 @@ class Vision:
 
         observations: list[VisualObservation] = []
 
+        minimum_alignment: float = cos(radians(vision_width / 2))
+        range_squared: float = vision_range ** 2
+
         for entity in world.get_entities():
 
-            if not Vision.can_see( world, observer, entity, vision_range, vision_width ): continue
+            if entity.id == observer.id: continue
 
-            displacement: Vector3D = world.displacement( observer.position, entity.position)
+            displacement: Vector3D = world.displacement( observer.position, entity.position )
+            distance_squared: float = displacement.magnitude_squared()
+
+            if distance_squared > range_squared: continue
+
+            distance: float = distance_squared ** 0.5
+
+            if not Vision.is_visible(
+                    observer.orientation,
+                    displacement,
+                    distance,
+                    minimum_alignment
+            ): continue
 
             observation = VisualObservation(
                 entity_id=entity.id,
                 entity_type=type(entity).__name__,
                 displacement=displacement,
-                distance=displacement.magnitude(),
+                distance=distance,
                 radius=entity.radius
             )
 
             observations.append(observation)
 
         return observations
+
+    @staticmethod
+    def is_visible(orientation : Vector3D, displacement : Vector3D, distance : float, minimum_alignment : float ) -> bool:
+        """
+        determines weather a displacement falls into the range of view of the observer
+
+        :param displacement: the provided displacement between the observer and the target
+        :param orientation: the orientation of the observer in relation to the displacement
+        :param distance: magnitude of the displacement
+
+        :param minimum_alignment: minimum cosine similarity required for the target to fall within the angular field of vision
+
+        :return: True if the target falls into the view of the observer, False otherwise
+        """
+
+        if distance == 0: return True
+
+        alignment: float = orientation.dot_product( displacement ) / distance
+
+        return alignment >= minimum_alignment

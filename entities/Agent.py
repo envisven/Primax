@@ -1,6 +1,9 @@
+from cognition.Action import Action
+
 from entities.MovableEntity import MovableEntity
 from entities.Resource import Resource
 from geometry.Vector3D import Vector3D
+from perception.VisualObservation import VisualObservation
 
 
 class Agent(MovableEntity):
@@ -39,6 +42,11 @@ class Agent(MovableEntity):
         It represents the direction towards witch the agent is looking.
 
         Independent of its velocity and acceleration.
+        """
+
+        self.visual_observations: list[VisualObservation] = []
+        """
+        Contains the last acquired visual information by the agent
         """
 
     def is_alive(self) -> bool:
@@ -163,19 +171,6 @@ class Agent(MovableEntity):
 
         self.apply_force(force)
 
-    def limit_speed(self, max_speed: float) -> None:
-        """
-        restricts the speed at witch the given agent can move
-        :param max_speed: the maximum speed of the given agent
-        """
-
-        if max_speed < 0: raise ValueError("Maximum speed cannot be negative")
-
-        speed: float = self.velocity.magnitude()
-
-        if speed > max_speed:
-            self.velocity = self.velocity.normalize() * max_speed  #normalizing makes the magnitude turn 1, multiplied by max_speed (as a sort of scalar) its magnitude becomes max_speed
-
     def stop_movement(self, dt: float, max_deceleration: float) -> None:
         """
         makes the agent stop moving
@@ -197,3 +192,65 @@ class Agent(MovableEntity):
         force: Vector3D = (direction * deceleration * self.mass)
 
         self.apply_force(force)
+
+    def limit_speed(self, max_speed: float) -> None:
+        """
+        restricts the speed at witch the given agent can move
+        :param max_speed: the maximum speed of the given agent
+        """
+
+        if max_speed < 0: raise ValueError("Maximum speed cannot be negative")
+
+        speed: float = self.velocity.magnitude()
+
+        if speed > max_speed:
+            self.velocity = self.velocity.normalize() * max_speed  #normalizing makes the magnitude turn 1, multiplied by max_speed (as a sort of scalar) its magnitude becomes max_speed
+
+    def execute_action(
+            self,
+            action: Action,
+            dt: float,
+            max_acceleration: float, max_deceleration: float) -> None:
+        """
+        Translates a cognitive decision into physical actions.
+
+        :param action: intended actions of the agent
+        :param dt: simulation time step_
+        :param max_acceleration: maximum voluntary acceleration
+        :param max_deceleration: maximum voluntary deceleration
+        """
+
+        if not self.is_alive(): return
+
+        self.look_towards(action.look_direction)
+
+        if action.brake:
+
+            self.stop_movement(
+                dt=dt,
+                max_deceleration=max_deceleration
+            )
+
+        else:
+
+            self.move(
+                direction=action.movement_direction,
+                intensity=action.movement_intensity,
+                max_acceleration=max_acceleration
+            )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

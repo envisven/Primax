@@ -1,8 +1,10 @@
-
-
+from entities.MovableEntity import MovableEntity
 from geometry.Vector3D import Vector3D
 from entities.Entity import Entity
-from itertools import combinations
+from itertools import (combinations,    # generates pairs inside a collection
+                       product,         # generates pairs between two collections
+                       chain            # enables to go over several iterables sequential-ly
+                       )
 
 
 class World:
@@ -102,21 +104,28 @@ class World:
         :param second: second entity
         :return: True if the entities collide, False otherwise
         """
-        distance = self.distance(first.position, second.position)
+        displacement = self.displacement(first.position, second.position)
+        radius = first.radius + second.radius
 
-        return distance <= first.radius + second.radius
+        return displacement.magnitude_squared() < radius ** 2
 
     def get_collisions(self) -> list[tuple[Entity, Entity]]:
         """
-        Identifies all pairs of colliding entities in the world.
+        Identifies all pairs of colliding entities in the world
+        from witch at list one of the members is a movable entity.
         Each pair is evaluated once.
 
         :return: list of pairs of colliding entities
         """
-        collisions: list[tuple[Entity, Entity]] = []
+        movable : list[MovableEntity] = []
+        immovable : list[Entity] = []
 
-        for first, second in combinations(self.entities.values(), 2):
-            if self.collides(first, second):
-                collisions.append((first, second))
+        for entity in self.entities.values():
+            if isinstance(entity, MovableEntity):
+                movable.append(entity)
+            else:
+                immovable.append(entity)
 
-        return collisions
+        pairs = chain(combinations(movable, 2), product(movable, immovable))
+
+        return [(first, second) for first, second in pairs if self.collides(first, second)]

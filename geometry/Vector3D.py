@@ -52,9 +52,11 @@ class Vector3D:
                n
         sqrt ( ∑ xi^2)
                i = 1
+
+        It equals math.sqrt(math.pow(self.x, 2) + math.pow(self.y, 2) + math.pow(self.z, 2))
         :return: the magnitude of the vector as a scalar
         """
-        return math.sqrt(math.pow(self.x, 2) + math.pow(self.y, 2) + math.pow(self.z, 2))
+        return math.sqrt(self.magnitude_squared())
 
 
     def normalize(self) -> Vector3D:
@@ -113,3 +115,12 @@ class Vector3D:
         """
 
         return (self - other).magnitude()
+
+    def magnitude_squared(self) -> float:
+        """
+        Returns the squared magnitude of the vector
+        without calculating its square root.
+
+        Equals to sqrt(vector3D.magnitude())
+        """
+        return self.x ** 2 + self.y ** 2 + self.z ** 2

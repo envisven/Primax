@@ -70,9 +70,11 @@ class SimulationEngine:
         for entity in self.state.world.get_entities():
             if isinstance(entity, Agent):
                 entity.update_biology(
-                    dt = self.config.dt,
-                    basal_metabolic_rate = self.config.basal_metabolic_rate,
-                    movement_energy_cost = self.config.movement_energy_cost
+                    dt=self.config.dt,
+                    basal_metabolic_rate=self.config.basal_metabolic_rate,
+                    movement_energy_cost=self.config.movement_energy_cost,
+                    basal_hydration_rate=self.config.basal_hydration_rate,
+                    movement_hydration_cost=self.config.movement_hydration_cost
                 )
 
     def update_perception(self) -> None:

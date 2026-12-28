@@ -12,11 +12,11 @@ class Agent(MovableEntity):
     capable of movement and that requires energy to sustain itself
     """
 
-    def __init__(self, position: Vector3D, radius: float, mass: float = 1.0, max_energy: float = 100.0):
+    def __init__(self, position: Vector3D, radius: float, mass: float = 1.0, max_energy: float = 100.0, max_hydration: float = 100.0) -> None:
         super().__init__(position, radius, mass)
 
-        if max_energy <= 0:
-            raise ValueError("Maximum energy must be positive")
+        if max_energy <= 0: raise ValueError("Maximum energy must be positive")
+        if max_hydration <= 0: raise ValueError("Maximum hydration must be positive")
 
         self.max_energy: float = max_energy
         """
@@ -29,6 +29,19 @@ class Agent(MovableEntity):
         Represents the current energy reserves of the Agent.
         It cant be negative
         """
+
+        self.max_hydration : float = max_hydration
+        """
+        Represents the maximum amount of hydration that the Agent can hold.
+        It cant be negative
+        """
+
+        self.hydration: float = max_hydration
+        """
+        Represents the current hydration of the Agent.
+        It cant be negative
+        """
+
 
         self.age: float = 0.0
         """
@@ -52,9 +65,12 @@ class Agent(MovableEntity):
     def is_alive(self) -> bool:
         """
         Determines whether the organism is alive.
-        :return: True if the organism has remaining energy,False otherwise.
+        :return: True if the organism has remaining energy & hydration,False otherwise.
         """
-        return self.energy > 0
+        return self.energy > 0 and self.hydration > 0
+
+
+    #ENERGY
 
     def consume_energy(self, amount: float) -> None:
         """
@@ -87,30 +103,72 @@ class Agent(MovableEntity):
 
         self.energy = min(self.max_energy, self.energy + amount)
 
-    def update_biology(self, dt: float, basal_metabolic_rate: float, movement_energy_cost: float) -> None:
+    #HYDRATION
 
-        if not self.is_alive(): return  #if it's dead, there is no point in updating its internal state
+    def consume_hydration(self, amount: float) -> None:
+        """
+        Reduces the hydration of the entity by the specified amount.
+        Note : hydration cannot be negative
+
+        :param amount: amount of hydration consumed
+        """
+
+        if amount < 0:
+            raise ValueError("Hydration consumption cannot be negative")
+
+        self.hydration = max(0.0, self.hydration - amount)
+
+    def restore_hydration(self, amount: float) -> None:
+        """
+        Restores the hydration of the entity by the specified amount.
+
+        Hydration cannot exceed its maximum storage capacity.
+        Dead organisms cannot restore hydration.
+
+        :param amount: amount of hydration restored
+        """
+
+        if amount < 0:
+            raise ValueError("Hydration restoration cannot be negative")
+
+        if not self.is_alive():  # because that means its dead
+            return
+
+        self.hydration = min(self.max_hydration, self.hydration + amount)
+
+
+
+    #============
+
+    def update_biology( self, dt: float, basal_metabolic_rate: float, movement_energy_cost: float,
+                        basal_hydration_rate: float, movement_hydration_cost: float) -> None:
+        """
+        Updates the energy and hydration metric of the agent
+        accounting for base consumption and movement-related consumption.
+
+        :param dt: relation of how much real time a simulation step equals to
+        :param basal_metabolic_rate: energy consumed per second at rest
+        :param movement_energy_cost: energy consumed per unit of distance
+        :param basal_hydration_rate: hydration consumed per second at rest
+        :param movement_hydration_cost: hydration consumed per unit of distance
+        """
+
+        if not self.is_alive(): return
 
         self.age += dt
 
-        basal_consumption: float = basal_metabolic_rate * dt
-
         speed: float = self.velocity.magnitude()
         """
-        the current speed of the entity
+        the length of the velocity or the speed of the displacement
         """
 
-        movement_consumption: float = movement_energy_cost * speed * dt
-        """
-        additional cost associated with moving around, proportional with the speed
-        """
+        distance: float = speed * dt
 
-        total_consumption: float = basal_consumption + movement_consumption
-        """
-        total consumption of the entity
-        """
+        energy_consumption: float = ( basal_metabolic_rate * dt + movement_energy_cost * distance)
+        hydration_consumption: float = ( basal_hydration_rate * dt + movement_hydration_cost * distance)
 
-        self.consume_energy(total_consumption)
+        self.consume_energy(energy_consumption)
+        self.consume_hydration(hydration_consumption)
 
     def feed(self, resource: Resource) -> float:
         """
@@ -218,6 +276,9 @@ class Agent(MovableEntity):
             speed: float = speed_squared ** 0.5
 
             self.velocity = self.velocity * (max_speed / speed)
+            """
+            the current speed of the entity after capping it to max_speed
+            """
 
 
             #normalizing makes the magnitude turn 1, multiplied by max_speed (as a sort of scalar) its magnitude becomes max_speed

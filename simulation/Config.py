@@ -106,6 +106,11 @@ class Config:
     resource_radius: float = 1.0
     resource_energy: float = 40.0
 
+    #====
+    basal_hydration_rate: float = 0.15
+
+    movement_hydration_cost: float = 0.05
+
 
 
 

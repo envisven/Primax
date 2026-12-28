@@ -8,11 +8,7 @@ from perception.VisualObservation import VisualObservation
 class DecisionMaker:
 
     @staticmethod
-    def decide(
-            observations: list[VisualObservation],
-            orientation: Vector3D,
-            dt: float
-    ) -> Action:
+    def decide( observations: list[VisualObservation], orientation: Vector3D, dt: float ) -> Action:
 
         resources = [
             observation for observation in observations
